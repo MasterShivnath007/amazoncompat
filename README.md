@@ -1,4 +1,4 @@
-# AmazonCompat — iOS 14 compatibility tweak for Amazon (Amazon India, `com.amazon.AmazonIN`)
+# AmazonCompat — iOS 14 compatibility tweak for Amazon app
 
 A MobileSubstrate tweak that makes Amazon 21.18.0 run on iOS 14.3 (arm64, rootful
 `iphoneos-arm`, tested with Taurine) and adds a version/iOS spoof plus a narrow
