@@ -26,7 +26,7 @@ Not for rootless jailbreaks (no `/var/jb` layout support in the package).
 Download the `.deb` from the Releases page and install:
 
 ```sh
-dpkg -i com.nightwind.amazoncompat_0.0.2-1_iphoneos-arm.deb
+dpkg -i com.shivnath.amazoncompat_0.0.2-1_iphoneos-arm.deb
 ```
 
 Or add the unified Sileo source:

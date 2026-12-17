@@ -1,6 +1,8 @@
-Package: com.nightwind.amazoncompat
+Package: com.shivnath.amazoncompat
+Conflicts: com.nightwind.amazoncompat
+Replaces: com.nightwind.amazoncompat
 Name: AmazonCompat
-Version: 0.0.2
+Version: 0.0.2-1
 Architecture: iphoneos-arm
 Description: iOS 14 compatibility tweak for Amazon India 21.18.0 (NULL weak-import slot repair + spoofs)
  Tested configuration:
