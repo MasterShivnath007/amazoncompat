@@ -1,0 +1,59 @@
+# AmazonCompat — iOS 14 compatibility tweak for Amazon (Amazon India, `com.amazon.AmazonIN`)
+
+A MobileSubstrate tweak that makes Amazon 21.18.0 run on iOS 14.3 (arm64, rootful
+`iphoneos-arm`, tested with Taurine) and adds a version/iOS spoof plus a narrow
+jailbreak-detection bypass.
+
+## What it does
+
+- **NULL weak-import slot repair (the iOS 14 fix):** Amazon 21.18.0's main image has
+  a weak-bound `__got` slot at offset `0x311e810` that is expected to hold
+  `AVAudioSessionCategoryPlayback`. On iOS 14 dyld leaves it NULL, which crashes the
+  app. A constructor writes the real symbol address (resolved via
+  `AVFoundation` / `dlsym`, with a retained `CFString` fallback) into the slot using
+  `vm_protect(VM_PROT_READ|VM_PROT_WRITE|VM_PROT_COPY)`, with a bounds check against
+  the main image's mapped span and one late re-check after 0.25 s. It only touches
+  the listed slot; it does not hook Amazon code. Logs go to `/var/tmp/amazoncompat.log`.
+- **Version / iOS spoof** (swizzles on Foundation/UIKit):
+  - `-[NSBundle infoDictionary]` and `-[NSBundle objectForInfoDictionaryKey:]` report
+    `CFBundleShortVersionString = 27.13.2` and `CFBundleVersion = 9999` for the main bundle.
+  - `-[UIDevice systemVersion]` returns `15.0`.
+  - `-[NSProcessInfo operatingSystemVersionString]` returns `Version 15.0 (Build 19A346)`.
+- **Narrow jailbreak bypass:**
+  - `-[NSFileManager fileExistsAtPath:]` returns `NO` for common jailbreak paths
+    (Cydia/Sileo/Zebra/unc0ver/Taurine binaries, `/etc/apt`, `/var/jb`, `/var/lib/dpkg`, etc.).
+  - `-[UIApplication canOpenURL:]` returns `NO` for `cydia://`, `sileo://`, `zbra://`, `filza://`.
+
+## Tested on
+
+- Amazon (India) **21.18.0** (`com.amazon.AmazonIN`)
+- iOS **14.3**
+- **Taurine** (rootful / `iphoneos-arm`)
+
+Not for rootless jailbreaks (no `/var/jb` layout support in the package).
+
+## Install
+
+Download the `.deb` from the Releases page and install:
+
+```sh
+dpkg -i com.nightwind.amazoncompat_0.0.2-1_iphoneos-arm.deb
+```
+
+Or add the Sileo source:
+
+`https://mastershivnath007.github.io/amazoncompat-repo/`
+
+then install **AmazonCompat**. Respring after installing and launch Amazon.
+
+## Build from source
+
+Requires [Theos](https://theos.dev) with an iOS 14+ SDK installed.
+
+```sh
+make THEOS=$HOME/theos FINALPACKAGE=1
+make package THEOS=$HOME/theos
+```
+
+Or use the GitHub Actions workflow (`.github/workflows/build.yml`): manual
+`workflow_dispatch` or push a `v*` tag; the `.deb` is uploaded as a build artifact.

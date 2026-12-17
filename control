@@ -1,0 +1,9 @@
+Package: com.nightwind.amazoncompat
+Name: AmazonCompat
+Version: 0.0.2
+Architecture: iphoneos-arm
+Description: Repairs null weak __got slots for Amazon 21.18.0 on iOS 14.3 + version/iOS spoof and JB bypass
+Maintainer: Nightwind
+Author: Nightwind
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
