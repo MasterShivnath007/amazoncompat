@@ -47,3 +47,7 @@ make package THEOS=$HOME/theos
 
 Or use the GitHub Actions workflow (`.github/workflows/build.yml`): manual
 `workflow_dispatch` or push a `v*` tag; the `.deb` is uploaded as a build artifact.
+
+## Sponsor
+
+If this tweak helps you, consider sponsoring: https://github.com/sponsors/MasterShivnath007
