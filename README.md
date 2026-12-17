@@ -8,25 +8,6 @@ jailbreak-detection bypass.
 
 `https://mastershivnath007.github.io/tweaks-repo/` — the single source for all tweaks (SwiggyJBBypass + AmazonCompat). Add it in Sileo/Zebra or install directly from it.
 
-## What it does
-
-- **NULL weak-import slot repair (the iOS 14 fix):** Amazon 21.18.0's main image has
-  a weak-bound `__got` slot at offset `0x311e810` that is expected to hold
-  `AVAudioSessionCategoryPlayback`. On iOS 14 dyld leaves it NULL, which crashes the
-  app. A constructor writes the real symbol address (resolved via
-  `AVFoundation` / `dlsym`, with a retained `CFString` fallback) into the slot using
-  `vm_protect(VM_PROT_READ|VM_PROT_WRITE|VM_PROT_COPY)`, with a bounds check against
-  the main image's mapped span and one late re-check after 0.25 s. It only touches
-  the listed slot; it does not hook Amazon code. Logs go to `/var/tmp/amazoncompat.log`.
-- **Version / iOS spoof** (swizzles on Foundation/UIKit):
-  - `-[NSBundle infoDictionary]` and `-[NSBundle objectForInfoDictionaryKey:]` report
-    `CFBundleShortVersionString = 27.13.2` and `CFBundleVersion = 9999` for the main bundle.
-  - `-[UIDevice systemVersion]` returns `15.0`.
-  - `-[NSProcessInfo operatingSystemVersionString]` returns `Version 15.0 (Build 19A346)`.
-- **Narrow jailbreak bypass:**
-  - `-[NSFileManager fileExistsAtPath:]` returns `NO` for common jailbreak paths
-    (Cydia/Sileo/Zebra/unc0ver/Taurine binaries, `/etc/apt`, `/var/jb`, `/var/lib/dpkg`, etc.).
-  - `-[UIApplication canOpenURL:]` returns `NO` for `cydia://`, `sileo://`, `zbra://`, `filza://`.
 
 ## Tested configuration
 
