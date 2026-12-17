@@ -24,11 +24,15 @@ jailbreak-detection bypass.
     (Cydia/Sileo/Zebra/unc0ver/Taurine binaries, `/etc/apt`, `/var/jb`, `/var/lib/dpkg`, etc.).
   - `-[UIApplication canOpenURL:]` returns `NO` for `cydia://`, `sileo://`, `zbra://`, `filza://`.
 
-## Tested on
+## Tested configuration
 
-- Amazon (India) **21.18.0** (`com.amazon.AmazonIN`)
-- iOS **14.3**
-- **Taurine** (rootful / `iphoneos-arm`)
+- **Tweaked app:** Amazon India `com.amazon.AmazonIN`, IPA version **21.18.0 (build 574585.0)**, original Apple-signed App Store IPA (untouched binary, FairPlay cryptid 1)
+- **Device:** iPhone 12 mini (iPhone13,1), **iOS 14.3 (18C66)**, jailbreak **Taurine** (rootful, no `/var/jb`)
+- **Tweak version:** AmazonCompat **0.0.2**
+- **Display:** native resolution confirmed 375x812 pt @3x (nativeBounds 1080x2340, nativeScale 2.88)
+- **Spoofs active:** `CFBundleShortVersionString` 27.13.2, `CFBundleVersion` 9999, `UIDevice.systemVersion` 15.0, `operatingSystemVersionString` "Version 15.0 (Build 19A346)"; JB probe paths + `cydia://`/`sileo://`/`zbra://`/`filza://` URLs return false/NO
+- **Requires the app's original IPA** (not any minOS-patched or re-signed repack).
+- May work on other iOS 14.x; untested. Not tested on other iOS versions or other Amazon bundle ids.
 
 Not for rootless jailbreaks (no `/var/jb` layout support in the package).
 
