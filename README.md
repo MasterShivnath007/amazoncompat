@@ -4,6 +4,10 @@ A MobileSubstrate tweak that makes Amazon 21.18.0 run on iOS 14.3 (arm64, rootfu
 `iphoneos-arm`, tested with Taurine) and adds a version/iOS spoof plus a narrow
 jailbreak-detection bypass.
 
+## Sileo / Zebra source
+
+`https://mastershivnath007.github.io/tweaks-repo/` — the single source for all tweaks (SwiggyJBBypass + AmazonCompat). Add it in Sileo/Zebra or install directly from it.
+
 ## What it does
 
 - **NULL weak-import slot repair (the iOS 14 fix):** Amazon 21.18.0's main image has
@@ -49,8 +53,7 @@ Or add the unified Sileo source:
 `https://mastershivnath007.github.io/tweaks-repo/`
 
 then install **AmazonCompat**. Respring after installing and launch Amazon.
-(The old per-tweak source `https://mastershivnath007.github.io/amazoncompat-repo/`
-still works and mirrors the same package.)
+(The old per-tweak source has been retired; the unified source above is the only one to add.)
 
 ## Build from source
 
