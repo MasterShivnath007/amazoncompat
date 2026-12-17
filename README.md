@@ -44,11 +44,13 @@ Download the `.deb` from the Releases page and install:
 dpkg -i com.nightwind.amazoncompat_0.0.2-1_iphoneos-arm.deb
 ```
 
-Or add the Sileo source:
+Or add the unified Sileo source:
 
-`https://mastershivnath007.github.io/amazoncompat-repo/`
+`https://mastershivnath007.github.io/tweaks-repo/`
 
 then install **AmazonCompat**. Respring after installing and launch Amazon.
+(The old per-tweak source `https://mastershivnath007.github.io/amazoncompat-repo/`
+still works and mirrors the same package.)
 
 ## Build from source
 
